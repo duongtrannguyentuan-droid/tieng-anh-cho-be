@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English is as easy as pie! - Đảo Số Phản Xạ 100</title>
+    
+    <script>
+        const isZalo = /Zalo/i.test(navigator.userAgent);
+        if (isZalo) {
+            window.addEventListener('DOMContentLoaded', () => {
+                document.body.innerHTML = `
+                    <div style="padding: 30px 20px; text-align: center; font-family: 'Segoe UI', Tahoma, sans-serif; background: #fffbe3; min-height: 100vh; box-sizing: border-box;">
+                        <div style="font-size: 50px; margin-bottom: 10px;">⚠️</div>
+                        <h2 style="color: #b45309; margin-bottom: 15px;">Cần mở bằng Trình Duyệt Web</h2>
+                        <p style="font-size: 16px; color: #451a03; line-height: 1.6; max-width: 350px; margin: 0 auto;">
+                            Trình duyệt Zalo đang chặn Micro nên bé chưa thể bấm nói được.<br><br>
+                            👉 Phụ huynh bấm vào <b>dấu 3 chấm (...)</b> ở góc trên bên phải màn hình.<br><br>
+                            👉 Chọn <b>"Mở bằng trình duyệt"</b> (hoặc <b>Open in Browser / Chrome / Safari</b>) nhé!
+                        </p>
+                        <div style="font-size: 40px; margin-top: 25px; animation: bounce 1s infinite alternate;">↗️</div>
+                    </div>
+                    <style>
+                        @keyframes bounce {
+                            from { transform: translateY(0); }
+                            to { transform: translateY(-10px); }
+                        }
+                    </style>
+                `;
+            });
+        }
+    </script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --bg: #f0f9ff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            color: #1e3a8a;
+            margin: 0 0 5px 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            color: #3b82f6;
+            margin: 0;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px 5px;
+            font-size: 12px;
+            font-weight: bold;
+            border: 2px solid #93c5fd;
+            background: white;
+            color: #1e40af;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px 20px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+            border: 2px solid #e0f2fe;
+            position: relative;
+        }
+
+        .score-board {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--warning);
+            margin-bottom: 15px;
+        }
+
+        .number-display {
+            font-size: 64px;
+            font-weight: 800;
+            color: #1e293b;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .opt-btn {
+            padding: 14px;
+            font-size: 20px;
+            font-weight: bold;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            cursor: pointer;
+            color: #334155;
+            transition: all 0.2s;
+        }
+
+        .opt-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .mic-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background: var(--danger);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+
+        .mic-btn.listening {
+            background: var(--success);
+            animation: pulse 1.2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        .status-text {
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
+            min-height: 20px;
+            text-align: center;
+        }
+
+        .hint-box {
+            font-size: 13px;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .controls {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 380px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: white;
+            background: #0284c7;
+        }
+
+        .btn-next {
+            background: var(--success);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>English is as easy as pie! 🥧</h1>
+        <p>Thử Thách Phản Xạ Số 10 - 99</p>
+    </div>
+
+    <div class="mode-selector">
+        <button class="tab-btn active" id="tab1" onclick="switchMode(1)">Bài 1: Nhìn & Đọc</button>
+        <button class="tab-btn" id="tab2" onclick="switchMode(2)">Bài 2: Nghe & Chọn</button>
+        <button class="tab-btn" id="tab3" onclick="switchMode(3)">Bài 3: Đảo Số 🎯</button>
+    </div>
+
+    <div class="score-board" id="scoreDisplay">Điểm số: 0 ⭐</div>
+
+    <div class="card">
+        <div id="instructionText" style="font-size: 14px; font-weight: bold; color: #1e40af;">Bé nhìn số và đọc to nhé!</div>
+        
+        <div class="number-display" id="numDisplay">21</div>
+
+        <div class="hint-box" id="hintBox">Gợi ý đọc: "twenty-one"</div>
+
+        <div class="options-grid" id="optionsGrid" style="display: none;"></div>
+
+        <button class="mic-btn" id="micBtn" onclick="toggleListening()">🎤 Bấm & Đọc Tiếng Anh</button>
+
+        <div class="status-text" id="statusText">Bấm nút đỏ để nói...</div>
+    </div>
+
+    <div class="controls">
+        <button class="action-btn" id="repeatBtn" onclick="playCurrentAudio()">🔊 Nghe lại máy đọc</button>
+        <button class="action-btn btn-next" onclick="generateNewQuestion()">Bài tiếp ►</button>
+    </div>
+
+    <script>
+        const ones = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+                      'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+        const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+        const soundAlikes = {
+            'twelve': ['12', 'twelve', 'twelv', 'twelf', '20', 'to 12', 'two 12'],
+            'thirteen': ['13', 'thirteen', 'therteen', 'third team', 'search in', 'thirsty'],
+            'fourteen': ['14', 'fourteen', 'for team', 'four team', 'forteen'],
+            'fifteen': ['15', 'fifteen', 'fifth team', 'fiftin', 'fifty'],
+            'sixteen': ['16', 'sixteen', 'six team', 'sixtin'],
+            'seventeen': ['17', 'seventeen', 'seven team'],
+            'eighteen': ['18', 'eighteen', 'aiten', 'ai team'],
+            'nineteen': ['19', 'nineteen', 'nine team'],
+            'twenty': ['20', 'twenty', 'twenti', 'tuenty'],
+            'thirty': ['30', 'thirty', 'therty', 'dirty'],
+            'forty': ['40', 'forty', 'fourty'],
+            'fifty': ['50', 'fifty', 'fifti']
+        };
+
+        let currentMode = 1;
+        let currentNum = 21;
+        let targetAnswerNum = 21;
+        let score = 0;
+        let isListening = false;
+
+        function numberToWords(num) {
+            if (num < 20) return ones[num];
+            let tenDigit = Math.floor(num / 10);
+            let oneDigit = num % 10;
+            return tens[tenDigit] + (oneDigit > 0 ? " " + ones[oneDigit] : "");
+        }
+
+        function reverseNumber(num) {
+            let str = num.toString().padStart(2, '0');
+            let revStr = str.split('').reverse().join('');
+            return parseInt(revStr, 10);
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            for (let i = 1; i <= 3; i++) {
+                document.getElementById(`tab${i}`).classList.remove('active');
+            }
+            document.getElementById(`tab${mode}`).classList.add('active');
+
+            const micBtn = document.getElementById('micBtn');
+            const optionsGrid = document.getElementById('optionsGrid');
+            const numDisplay = document.getElementById('numDisplay');
+
+            if (mode === 1) {
+                document.getElementById('instructionText').innerText = "Bài 1: Bé nhìn số và đọc to nhé!";
+                micBtn.style.display = "block";
+                optionsGrid.style.display = "none";
+                numDisplay.style.display = "block";
+            } else if (mode === 2) {
+                document.getElementById('instructionText').innerText = "Bài 2: Nghe máy đọc và chọn số đúng!";
+                micBtn.style.display = "none";
+                optionsGrid.style.display = "flex";
+                numDisplay.style.display = "block";
+            } else if (mode === 3) {
+                document.getElementById('instructionText').innerText = "Bài 3: Nghe & ĐẢO NGƯỢC 2 chữ số!";
+                micBtn.style.display = "block";
+                optionsGrid.style.display = "none";
+                numDisplay.style.display = "block";
+            }
+            generateNewQuestion();
+        }
+
+        function generateNewQuestion() {
+            currentNum = Math.floor(Math.random() * 90) + 10;
+            document.getElementById('statusText').innerText = "Sẵn sàng...";
+
+            if (currentMode === 1) {
+                targetAnswerNum = currentNum;
+                document.getElementById('numDisplay').innerText = currentNum;
+                document.getElementById('hintBox').innerText = `Gợi ý: "${numberToWords(currentNum)}"`;
+            } 
+            else if (currentMode === 2) {
+                targetAnswerNum = currentNum;
+                document.getElementById('numDisplay').innerText = "❓ ❓";
+                document.getElementById('hintBox').innerText = "Bấm nút 'Nghe lại' nếu chưa rõ nhé!";
+                setupOptionsMode2();
+                playSpeech(numberToWords(currentNum));
+            } 
+            else if (currentMode === 3) {
+                targetAnswerNum = reverseNumber(currentNum);
+                document.getElementById('numDisplay').innerText = currentNum;
+                document.getElementById('hintBox').innerText = `Đảo ngược thành: ${targetAnswerNum} ("${numberToWords(targetAnswerNum)}")`;
+                playSpeech(numberToWords(currentNum));
+            }
+        }
+
+        function setupOptionsMode2() {
+            let opts = [currentNum];
+            while (opts.length < 3) {
+                let rand = Math.floor(Math.random() * 90) + 10;
+                if (!opts.includes(rand)) opts.push(rand);
+            }
+            opts.sort(() => Math.random() - 0.5);
+
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+            opts.forEach(num => {
+                let btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = num;
+                btn.onclick = () => checkOptionMode2(num);
+                grid.appendChild(btn);
+            });
+        }
+
+        function checkOptionMode2(selectedNum) {
+            if (selectedNum === targetAnswerNum) {
+                addScore(10, "🎉 Giỏi quá! Bé chọn chính xác!");
+                playSpeech("Correct! Excellent!");
+                setTimeout(generateNewQuestion, 2000);
+            } else {
+                document.getElementById('statusText').innerText = "❌ Chưa đúng rồi, bé nghe lại nhé!";
+                playSpeech("Try again!");
+            }
+        }
+
+        function playCurrentAudio() {
+            if (currentMode === 3) {
+                playSpeech(numberToWords(currentNum));
+            } else {
+                playSpeech(numberToWords(targetAnswerNum));
+            }
+        }
+
+        function playSpeech(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                let msg = new SpeechSynthesisUtterance(text);
+                msg.lang = 'en-US';
+                msg.rate = 0.8;
+                window.speechSynthesis.speak(msg);
+            }
+        }
+
+        function addScore(pts, msg) {
+            score += pts;
+            document.getElementById('scoreDisplay').innerText = `Điểm số: ${score} ⭐`;
+            document.getElementById('statusText').innerText = msg;
+        }
+
+        function isSpeechMatch(spokenText, targetNum) {
+            spokenText = spokenText.toLowerCase().trim();
+            let targetWord = numberToWords(targetNum).toLowerCase();
+            
+            if (spokenText.includes(targetNum.toString()) || spokenText.includes(targetWord)) {
+                return true;
+            }
+
+            let targetParts = targetWord.split(' ');
+            for (let part of targetParts) {
+                if (soundAlikes[part]) {
+                    for (let variant of soundAlikes[part]) {
+                        if (spokenText.includes(variant)) return true;
+                    }
+                }
+            }
+
+            let matchCount = 0;
+            targetParts.forEach(p => {
+                if (spokenText.includes(p)) matchCount++;
+            });
+
+            return matchCount >= 1 && targetParts.length > 1;
+        }
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+
+        if (SpeechRecognition) {
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-US';
+            recognition.interimResults = false;
+
+            recognition.onstart = function() {
+                isListening = true;
+                const micBtn = document.getElementById('micBtn');
+                micBtn.classList.add('listening');
+                micBtn.innerText = "🎙️ Đang nghe bé nói...";
+                document.getElementById('statusText').innerText = "Nói đi bé ơi, máy đang nghe...";
+            };
+
+            recognition.onresult = function(event) {
+                let spokenText = event.results[0][0].transcript;
+                document.getElementById('statusText').innerText = `Máy nghe: "${spokenText}"`;
+
+                if (isSpeechMatch(spokenText, targetAnswerNum)) {
+                    addScore(10, `🎉 Tuyệt vời! (${numberToWords(targetAnswerNum)})`);
+                    playSpeech("Very good! " + numberToWords(targetAnswerNum));
+                    setTimeout(generateNewQuestion, 2200);
+                } else {
+                    document.getElementById('statusText').innerText = `Gần đúng rồi! Mẫu chuẩn là: "${numberToWords(targetAnswerNum)}"`;
+                    playSpeech("Almost! Say " + numberToWords(targetAnswerNum));
+                }
+            };
+
+            recognition.onerror = function() {
+                document.getElementById('statusText').innerText = "Máy chưa nghe rõ, bé bấm nói lại nhé!";
+                stopListening();
+            };
+
+            recognition.onend = function() {
+                stopListening();
+            };
+        }
+
+        function toggleListening() {
+            if (!recognition) {
+                alert("Hãy mở file này bằng Google Chrome để sử dụng Micro nhận diện!");
+                return;
+            }
+            if (isListening) {
+                recognition.stop();
+            } else {
+                recognition.start();
+            }
+        }
+
+        function stopListening() {
+            isListening = false;
+            const micBtn = document.getElementById('micBtn');
+            micBtn.classList.remove('listening');
+            micBtn.innerText = "🎤 Bấm & Đọc Tiếng Anh";
+        }
+
+        switchMode(1);
+    </script>
+</body>
+</html>
